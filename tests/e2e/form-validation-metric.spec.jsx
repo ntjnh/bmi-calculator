@@ -22,7 +22,7 @@ describe.each([
     blankFieldLabel
 }) => {
     test(`displays appropriate error messages when ${blankFieldLabel} is not filled in`, async () => {
-        const screen = render(<App />)
+        const screen = await render(<App />)
         const errorMessage = screen.getByRole('alert')
     
         await screen.getByLabelText('Metric').click()
@@ -83,7 +83,7 @@ describe.each([
     errorText
 }) => {
     test(`displays appropriate error messages when ${invalidField} is invalid`, async () => {
-        const screen = render(<App />)
+        const screen = await render(<App />)
         const errorMessage = screen.getByRole('alert')
         const errorColour = 'oklch(0.505 0.213 27.518)'
 

@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-react'
 import App from '../../src/App'
 
 test('displays the BMI calculator app', async () => {
-    const screen = render(<App />)
+    const screen = await render(<App />)
 
     // Check for page heading
     await expect

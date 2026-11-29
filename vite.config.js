@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { playwright } from '@vitest/browser-playwright'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -9,8 +10,9 @@ export default defineConfig({
     tailwindcss()
   ],
   test: {
+    include: ['tests/**/*.{test,spec}.{js,jsx}'],
     browser: {
-      provider: 'playwright',
+      provider: playwright(),
       enabled: true,
       instances: [
         { browser: 'chromium' }

@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-react'
 import App from '../../src/App'
 
 test('calculates BMI based on metric height and weight', async () => {
-    const screen = render(<App />)
+    const screen = await render(<App />)
 
     // Fields
     const metric = screen.getByLabelText('Metric')
@@ -29,7 +29,8 @@ test('calculates BMI based on metric height and weight', async () => {
     // Check results display correctly
     await expect.element(screen.getByText(/^Your BMI is$/)).toBeInTheDocument()
     await expect.element(screen.getByText(21.6)).toBeInTheDocument()
-    await expect.element(screen.getByText(/^Your BMI is in the/)).toHaveTextContent('healthy weight')
+    await expect.element(screen.getByText(/^Your BMI is in the/))
+        .toContainElement(screen.getByText('healthy weight'))
 
     // Reset the form
     await resetButton.click()

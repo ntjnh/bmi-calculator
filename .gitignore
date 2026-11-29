@@ -25,3 +25,4 @@ dist-ssr
 
 # Unit tests
 __screenshots__/
+.vitest/

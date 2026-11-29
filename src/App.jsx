@@ -49,8 +49,8 @@ function App() {
                                     </h2>
 
                                     <p className="mb-2 md:mb-4 text-base md:text-lg tracking-wide">
-                                        Your BMI is in the<br />
-                                        <strong>{classify(bmi)}</strong><br />
+                                        Your BMI is in the{' '}<br />
+                                        <strong>{classify(bmi)}</strong>{' '}<br />
                                         category.
                                     </p>
 
